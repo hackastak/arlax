@@ -1,15 +1,25 @@
 /**
- * Better Auth core tables (user, session, account, verification).
+ * Better Auth core tables (user, session, account, verification, rate_limit).
  *
- * Better Auth OWNS these tables. They are written by hand here to match Better
- * Auth's default schema so the first migration is complete. When you add plugins
- * (magic link needs nothing extra; roles/orgs might), regenerate and diff:
+ * Better Auth OWNS these tables. This file matches the output of
+ * `@better-auth/cli generate` (verified against the drizzle adapter, pg
+ * provider, with `rateLimit.storage = "database"`). When you add plugins,
+ * regenerate to a TEMP file and diff before changing this one:
  *
- *   pnpm dlx @better-auth/cli generate --output src/db/auth-schema.ts
+ *   pnpm dlx @better-auth/cli generate --config <temp config> --output /tmp/auth.ts
  *
  * App tables live in ./schema.ts and link to `user.id` via `users.auth_user_id`.
  */
-import { boolean, index, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { relations } from "drizzle-orm";
+import {
+  bigint,
+  boolean,
+  index,
+  integer,
+  pgTable,
+  text,
+  timestamp,
+} from "drizzle-orm/pg-core";
 
 export const user = pgTable("user", {
   id: text("id").primaryKey(),
@@ -40,7 +50,7 @@ export const session = pgTable(
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
   },
-  (t) => [index("session_user_id_idx").on(t.userId)],
+  (table) => [index("session_userId_idx").on(table.userId)],
 );
 
 export const account = pgTable(
@@ -64,7 +74,7 @@ export const account = pgTable(
       .$onUpdate(() => new Date())
       .notNull(),
   },
-  (t) => [index("account_user_id_idx").on(t.userId)],
+  (table) => [index("account_userId_idx").on(table.userId)],
 );
 
 export const verification = pgTable(
@@ -80,5 +90,33 @@ export const verification = pgTable(
       .$onUpdate(() => new Date())
       .notNull(),
   },
-  (t) => [index("verification_identifier_idx").on(t.identifier)],
+  (table) => [index("verification_identifier_idx").on(table.identifier)],
 );
+
+/** Used because rate limiting is configured with `storage: "database"`
+ *  (in-memory counters don't work across serverless instances). */
+export const rateLimit = pgTable("rate_limit", {
+  id: text("id").primaryKey(),
+  key: text("key").notNull().unique(),
+  count: integer("count").notNull(),
+  lastRequest: bigint("last_request", { mode: "number" }).notNull(),
+});
+
+export const userRelations = relations(user, ({ many }) => ({
+  sessions: many(session),
+  accounts: many(account),
+}));
+
+export const sessionRelations = relations(session, ({ one }) => ({
+  user: one(user, {
+    fields: [session.userId],
+    references: [user.id],
+  }),
+}));
+
+export const accountRelations = relations(account, ({ one }) => ({
+  user: one(user, {
+    fields: [account.userId],
+    references: [user.id],
+  }),
+}));
