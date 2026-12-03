@@ -2,7 +2,7 @@
 
 Registration, payments and club administration for **TigerLAX / Arlington Lacrosse**, replacing SportsEngine. Parents create accounts, register one or more players for a season, sign waivers and pay by card; board admins manage seasons, divisions, rosters and refunds.
 
-> Status: scaffold. Schema, webhook skeleton and auth wiring exist; features are TODO. See `docs/ARCHITECTURE.md`.
+> Status: scaffold. Schema, webhook skeleton and email/password auth exist; other features are TODO. See `docs/ARCHITECTURE.md`.
 
 ## Stack
 
@@ -23,6 +23,50 @@ Registration, payments and club administration for **TigerLAX / Arlington Lacros
 6. `pnpm dev` and open http://localhost:3000.
 7. Stripe webhooks locally: `stripe listen --forward-to localhost:3000/api/stripe/webhook`, then copy the printed `whsec_...` into `STRIPE_WEBHOOK_SECRET`.
 
+## Authentication (Better Auth, email + password)
+
+Sign-in is email + password with **required email verification**. Passwords must be 10-128 characters. Session cookies last 7 days (refreshed at most daily). Sign-in, sign-up, password-reset and verification endpoints are rate limited (stored in the `rate_limit` table).
+
+| Route | Purpose |
+| --- | --- |
+| `/sign-up`, `/sign-in` | Create an account / sign in |
+| `/verify-email` | "Check your inbox" notice (with resend) and verification result |
+| `/forgot-password`, `/reset-password` | Request a reset link / set a new password |
+| `/account` | Signed-in users only (shows email, sign out) |
+| `/admin` | `board_admin` only (signed-in non-admins get a 404) |
+
+How it fits together:
+
+- `src/lib/auth.ts` is the Better Auth config (lazy, so builds work without env vars). Its `user.create.after` hook creates the linked app `users` row and grants the default `parent` role (`src/lib/auth-hooks.ts`).
+- `src/proxy.ts` (Next 16's replacement for middleware) is only a cheap cookie check for `/account` and `/admin`. The real checks are `requireUser()` / `requireRole()` in `src/lib/session.ts`, called from layouts **and** pages.
+- Emails are sent through Resend (`src/lib/email/`).
+
+### First run
+
+1. Fill `.env.local` (`DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL=http://localhost:3000`, `RESEND_API_KEY`, `EMAIL_FROM`).
+2. `pnpm db:migrate`, then `pnpm dev`.
+3. Sign up at `/sign-up`, open the verification email, click the link, sign in.
+
+### Granting the admin role
+
+`board_admin` is never self-serve. After the person has signed up and verified their email:
+
+```bash
+pnpm admin:grant person@example.com
+```
+
+This inserts the role and writes an `admin_audit_log` entry (`role.grant`). Run it against the right database (it reads `DATABASE_URL` from `.env.local`).
+
+### Testing verification and reset emails locally
+
+Resend's free tier has no verified domain until you add one. Until then:
+
+- Set `EMAIL_FROM=onboarding@resend.dev` (Resend's test sender). It **only delivers to the email address of your own Resend account**, so sign up with that address to receive verification and reset emails.
+- Mail to any other address will fail (the error is logged in the server console; sign-up itself still succeeds).
+- The free tier allows 100 emails/day, and verification, reset and resend requests all count.
+- If you cannot receive mail, find the email in the Resend dashboard (Emails tab), or temporarily log the URL in `src/lib/auth.ts` while developing (never commit that).
+- Once you verify a domain in Resend, set `EMAIL_FROM` to an address on it (e.g. `TigerLAX <noreply@yourdomain.org>`).
+
 ## Scripts
 
 | Script | What it does |
@@ -34,6 +78,7 @@ Registration, payments and club administration for **TigerLAX / Arlington Lacros
 | `pnpm db:generate` | Generate SQL migration from `src/db/schema.ts` (no DB needed) |
 | `pnpm db:migrate` | Apply migrations to `DATABASE_URL` |
 | `pnpm db:studio` | Drizzle Studio |
+| `pnpm admin:grant <email>` | Grant the `board_admin` role (writes an audit log entry) |
 
 ## Environment variables
 
@@ -45,7 +90,7 @@ Registration, payments and club administration for **TigerLAX / Arlington Lacros
 | `STRIPE_SECRET_KEY` | Stripe secret key (test mode until launch) |
 | `STRIPE_WEBHOOK_SECRET` | Webhook signing secret |
 | `RESEND_API_KEY` | Resend API key |
-| `EMAIL_FROM` | Verified sender, e.g. `TigerLAX <noreply@example.com>` |
+| `EMAIL_FROM` | Verified sender, e.g. `TigerLAX <noreply@example.com>`; use `onboarding@resend.dev` for local testing |
 
 Env vars are read lazily at runtime, so `pnpm build` works without them.
 
