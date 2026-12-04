@@ -2,7 +2,7 @@
 
 Registration, payments and club administration for **TigerLAX / Arlington Lacrosse**, replacing SportsEngine. Parents create accounts, register one or more players for a season, sign waivers and pay by card; board admins manage seasons, divisions, rosters and refunds.
 
-> Status: scaffold. Schema, webhook skeleton and email/password auth exist; other features are TODO. See `docs/ARCHITECTURE.md`.
+> Status: scaffold. Schema, email/password auth, and Stripe webhook handlers exist; checkout and registration UI are TODO. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/PAYMENTS.md](docs/PAYMENTS.md), [docs/DECISIONS.md](docs/DECISIONS.md), and [docs/GAPS.md](docs/GAPS.md).
 
 ## Stack
 
@@ -21,7 +21,7 @@ Registration, payments and club administration for **TigerLAX / Arlington Lacros
 4. Create a Neon project (use a dev branch) and put its connection string in `DATABASE_URL`.
 5. `pnpm db:migrate` to apply `drizzle/` migrations.
 6. `pnpm dev` and open http://localhost:3000.
-7. Stripe webhooks locally: `stripe listen --forward-to localhost:3000/api/stripe/webhook`, then copy the printed `whsec_...` into `STRIPE_WEBHOOK_SECRET`.
+7. Stripe webhooks locally: `stripe listen --forward-to localhost:3000/api/stripe/webhook`, then copy the printed `whsec_...` into `STRIPE_WEBHOOK_SECRET`. Full webhook and refund behaviour is in [docs/PAYMENTS.md](docs/PAYMENTS.md).
 
 ## Authentication (Better Auth, email + password)
 
@@ -66,6 +66,13 @@ Resend's free tier has no verified domain until you add one. Until then:
 - The free tier allows 100 emails/day, and verification, reset and resend requests all count.
 - If you cannot receive mail, find the email in the Resend dashboard (Emails tab), or temporarily log the URL in `src/lib/auth.ts` while developing (never commit that).
 - Once you verify a domain in Resend, set `EMAIL_FROM` to an address on it (e.g. `TigerLAX <noreply@yourdomain.org>`).
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md) — data model rationale and operational notes
+- [Payments and Stripe webhooks](docs/PAYMENTS.md) — order and registration lifecycle, the five webhook events, refunds, and how to test
+- [Product decisions](docs/DECISIONS.md) — dated choices (auth method, pnpm, paid-only-from-webhook, capacity)
+- [Gaps and known pitfalls](docs/GAPS.md) — living tracker for open gaps, with status and proposed resolution
 
 ## Scripts
 
