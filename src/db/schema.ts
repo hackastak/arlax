@@ -68,7 +68,8 @@ export const registrationStatus = pgEnum("registration_status", [
   "refunded",
 ]);
 export const orderStatus = pgEnum("order_status", [
-  "pending", // Checkout Session created, not yet paid
+  "pending", // Checkout Session open, nothing paid yet (seats are held)
+  "processing", // session completed but async payment (e.g. bank debit) not settled; seats still held
   "paid", // set ONLY by the Stripe webhook
   "expired", // checkout.session.expired
   "failed", // async payment failed

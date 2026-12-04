@@ -15,6 +15,13 @@
       "when": 1796251644641,
       "tag": "0001_closed_northstar",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796283030103,
+      "tag": "0002_rapid_lake",
+      "breakpoints": true
     }
   ]
 }
