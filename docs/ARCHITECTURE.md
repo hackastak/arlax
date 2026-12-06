@@ -1,6 +1,6 @@
 # Architecture notes
 
-Companion docs: [Payments and Stripe webhooks](./PAYMENTS.md), [Product decisions](./DECISIONS.md), [Gaps and known pitfalls](./GAPS.md).
+Companion docs: [Payments and Stripe webhooks](./PAYMENTS.md), [Product decisions](./DECISIONS.md), [Family and player profiles](./PROFILES.md), [Gaps and known pitfalls](./GAPS.md).
 
 ## Data model rationale (`src/db/schema.ts`)
 
@@ -21,6 +21,14 @@ Companion docs: [Payments and Stripe webhooks](./PAYMENTS.md), [Product decision
 Order and registration statuses, the five handled events, idempotency (claim / process in one transaction / release-on-failure), the paid-only-from-webhook rule, unknown orders, refund attribution (including `refundMetadataForItem` and Dashboard refunds), limitations, the `createOrderAndCheckout` contract, and how to test, are documented in **[PAYMENTS.md](./PAYMENTS.md)**.
 
 Handlers live in `src/lib/stripe-webhook-handlers.ts`; the route is `src/app/api/stripe/webhook/route.ts`. The checkout UI is not built yet.
+
+## Public site
+
+The site chrome (header, footer, skip link) lives in the root layout and is reused on public, auth, and account pages. Header auth links read the session inside `<Suspense>` so `cacheComponents` prerender stays valid. Public copy and confirmed-vs-placeholder club details are in `src/content/club.ts`. The landing page is `/`; later public pages (about, coaches, fields, sponsors) can reuse the same chrome.
+
+## Family and player profiles
+
+Parents manage their profile, household address, players and (separately) health information under `/account`, through `src/lib/profiles/` with server-enforced ownership checks. Rules, flows and decisions are in **[PROFILES.md](./PROFILES.md)**.
 
 ## Operational notes
 

@@ -27,6 +27,9 @@ Every item has an opened date. While it is Open or In progress, the last line is
 | [GAP-004](#gap-004-stale-capacity-comment-in-checkout-contractts) | Stale capacity comment in `checkout-contract.ts` | Docs / contract | Open | 2026-12-04 | — |
 | [GAP-005](#gap-005-pending-refunds-that-later-fail-are-not-reverted) | Pending refunds that later fail are not reverted | Webhooks / refunds | Open | 2026-12-04 | — |
 | [GAP-006](#gap-006-refundslist-is-capped-at-100-per-charge) | `refunds.list` is capped at 100 per charge | Webhooks / refunds | Open | 2026-12-04 | — |
+| [GAP-007](#gap-007-no-invite-flow-for-a-second-guardian) | No invite flow for a second guardian | Profiles | Open | 2026-12-04 | — |
+| [GAP-008](#gap-008-no-admin-ui-or-editing-for-households-and-players) | No admin UI or editing for households and players | Profiles / admin | Open | 2026-12-04 | — |
+| [GAP-009](#gap-009-no-soft-delete-or-unlink-for-players) | No soft-delete or unlink for players | Profiles | Open | 2026-12-04 | — |
 
 The question that prompted GAP-001–003 (2026-12-04): what happens if a parent pays, their browser glitches, and they try to submit another payment for the same kid and season? Today there is no checkout to retry. When checkout is built, the unique index will block a second *registration row*, but nothing will resume the open session or explain the first one, and `order_items` will not by itself stop two paid Checkout Sessions from attaching to the same registration. Details are in the items below.
 
@@ -183,8 +186,75 @@ Page through `stripe.refunds.list` until all refunds for the charge have been re
 
 ---
 
+## GAP-007 — No invite flow for a second guardian
+
+**Area:** Profiles
+**Status:** Open
+**Opened:** 2026-12-04
+
+### What happens today
+
+The schema supports more than one guardian per player (`household_members`, and `guardian_players` with `unique(user_id, player_id)`), and the data layer honors those links for read and edit access ([PROFILES.md](./PROFILES.md#second-guardian)). Nothing in the app creates one: there is no invite, accept, or "add a guardian" action, and `/account` only lists existing members.
+
+### Why it matters
+
+Both parents of a child cannot manage the same player. A second parent has to create their own player record, which then duplicates the child.
+
+### Proposed resolution
+
+An invite flow: the primary guardian enters an email, the invitee signs in or signs up and accepts, and accept inserts the `household_members` / `guardian_players` rows. Needs an invitation table or signed token, expiry, and an email (Resend) — a schema and product decision.
+
+**Next step:** Decide how invites are stored (new table vs signed token) before building.
+
+---
+
+## GAP-008 — No admin UI or editing for households and players
+
+**Area:** Profiles / admin
+**Status:** Open
+**Opened:** 2026-12-04
+
+### What happens today
+
+Board admins have a read-only data function, `getHouseholdForAdmin` (household, guardians, players; no health information). There is no page that uses it, no admin search, and no admin edit path for profiles or players.
+
+### Why it matters
+
+The club cannot fix a typo in a child's birth date or an address for a parent, and Parks & Rec exports have no source yet.
+
+### Proposed resolution
+
+Admin pages for households and players, with edits that write `admin_audit_log` rows through `redactAuditPayload` (health fields excluded from payloads).
+
+**Next step:** Build when the admin area is scoped.
+
+---
+
+## GAP-009 — No soft-delete or unlink for players
+
+**Area:** Profiles
+**Status:** Open
+**Opened:** 2026-12-04
+
+### What happens today
+
+Players are hard-deleted, and only when they have no registrations, no waiver signatures, and no other linked guardian. Otherwise delete is refused with a message to contact the club. There is no archive state, and a guardian cannot remove their own link to a shared player.
+
+### Why it matters
+
+A player with history, or one shared by two guardians, cannot be removed or hidden from a parent's list by the parent.
+
+### Proposed resolution
+
+Add an archive flag (new migration) and a "remove me from this player" action that deletes only the actor's `guardian_players` row.
+
+**Next step:** Decide whether archiving is wanted once registrations exist.
+
+---
+
 ## Related docs
 
 - [PAYMENTS.md](./PAYMENTS.md) — current webhook and payment behaviour, including the limitations tracked in GAP-005 and GAP-006
 - [DECISIONS.md](./DECISIONS.md) — product decisions, including capacity (GAP-004)
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — data model overview
+- [PROFILES.md](./PROFILES.md) — family and player profiles, including GAP-007 – GAP-009

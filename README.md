@@ -2,7 +2,7 @@
 
 Registration, payments and club administration for **TigerLAX / Arlington Lacrosse**, replacing SportsEngine. Parents create accounts, register one or more players for a season, sign waivers and pay by card; board admins manage seasons, divisions, rosters and refunds.
 
-> Status: scaffold. Schema, email/password auth, and Stripe webhook handlers exist; checkout and registration UI are TODO. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/PAYMENTS.md](docs/PAYMENTS.md), [docs/DECISIONS.md](docs/DECISIONS.md), and [docs/GAPS.md](docs/GAPS.md).
+> Status: scaffold. Schema, email/password auth, Stripe webhook handlers, family and player profiles, a public landing page, and an account dashboard exist; the registration form, waivers, checkout, and confirmation email are TODO. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/PAYMENTS.md](docs/PAYMENTS.md), [docs/DECISIONS.md](docs/DECISIONS.md), and [docs/GAPS.md](docs/GAPS.md).
 
 ## Stack
 
@@ -29,10 +29,11 @@ Sign-in is email + password with **required email verification**. Passwords must
 
 | Route | Purpose |
 | --- | --- |
+| `/` | Public landing page (programs, about, contact placeholders) |
 | `/sign-up`, `/sign-in` | Create an account / sign in |
 | `/verify-email` | "Check your inbox" notice (with resend) and verification result |
 | `/forgot-password`, `/reset-password` | Request a reset link / set a new password |
-| `/account` | Signed-in users only (shows email, sign out) |
+| `/account` | Signed-in parent dashboard (household, players, registration placeholder) |
 | `/admin` | `board_admin` only (signed-in non-admins get a 404) |
 
 How it fits together:
@@ -71,6 +72,7 @@ Resend's free tier has no verified domain until you add one. Until then:
 
 - [Architecture](docs/ARCHITECTURE.md) — data model rationale and operational notes
 - [Payments and Stripe webhooks](docs/PAYMENTS.md) — order and registration lifecycle, the five webhook events, refunds, and how to test
+- [Family and player profiles](docs/PROFILES.md) — pages, authorization rules, health-data handling, delete rules
 - [Product decisions](docs/DECISIONS.md) — dated choices (auth method, pnpm, paid-only-from-webhook, capacity)
 - [Gaps and known pitfalls](docs/GAPS.md) — living tracker for open gaps, with status and proposed resolution
 
