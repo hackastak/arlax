@@ -14,7 +14,7 @@ Companion docs: [Payments and Stripe webhooks](./PAYMENTS.md), [Product decision
 - **Waivers are versioned templates** with a SHA-256 `content_hash`. `waiver_signatures` store the hash and the exact rendered text signed, plus signer, timestamp, IP and user agent. PDFs can be generated later from the snapshot.
 - **`admin_audit_log`** records actor, action, entity and before/after JSON (non-sensitive fields only).
 
-`divisions.capacity` and the registration hold statuses exist in the schema. TigerLAX does not treat capacity as a constraint to enforce; see [DECISIONS.md](./DECISIONS.md) (2026-12-03).
+`divisions.capacity` and the registration hold statuses exist in the schema. Tiger Lacrosse does not treat capacity as a constraint to enforce; see [DECISIONS.md](./DECISIONS.md) (2026-12-03).
 
 ## Payments and Stripe webhooks
 

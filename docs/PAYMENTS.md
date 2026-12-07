@@ -1,6 +1,6 @@
 # Payments and Stripe webhooks
 
-How TigerLAX records Checkout payments and refunds. This document matches the code as of the webhook-handler work (December 2026). The registration UI and `createOrderAndCheckout` are **not built yet**; their required behaviour is the contract in [`src/lib/checkout-contract.ts`](../src/lib/checkout-contract.ts).
+How Tiger Lacrosse records Checkout payments and refunds. This document matches the code as of the webhook-handler work (December 2026). The registration UI and `createOrderAndCheckout` are **not built yet**; their required behaviour is the contract in [`src/lib/checkout-contract.ts`](../src/lib/checkout-contract.ts).
 
 **Code:** [`src/app/api/stripe/webhook/route.ts`](../src/app/api/stripe/webhook/route.ts), [`src/lib/stripe-webhook-handlers.ts`](../src/lib/stripe-webhook-handlers.ts), [`src/db/schema.ts`](../src/db/schema.ts). **Tests:** [`src/lib/stripe-webhook.test.ts`](../src/lib/stripe-webhook.test.ts). **Decisions:** [DECISIONS.md](./DECISIONS.md). **Open gaps:** [GAPS.md](./GAPS.md).
 
@@ -32,7 +32,7 @@ How TigerLAX records Checkout payments and refunds. This document matches the co
 
 `SEAT_HOLDING_STATUSES` in `checkout-contract.ts` is exactly `pending_payment` and `confirmed`. `cancelled`, `refunded` and `waitlisted` do not occupy a seat.
 
-**Capacity is not a constraint the club enforces** (decision of 2026-12-03; see [DECISIONS.md](./DECISIONS.md)). `divisions.capacity` and the seat-hold statuses remain in the schema and the handlers still update those statuses, but TigerLAX does not use them to reject registrations or to treat a late payment as an overbooking problem. They may stay unused for now.
+**Capacity is not a constraint the club enforces** (decision of 2026-12-03; see [DECISIONS.md](./DECISIONS.md)). `divisions.capacity` and the seat-hold statuses remain in the schema and the handlers still update those statuses, but Tiger Lacrosse does not use them to reject registrations or to treat a late payment as an overbooking problem. They may stay unused for now.
 
 ### Payments and refunds
 
@@ -187,7 +187,7 @@ A child's registration becomes `refunded` only when that item is refunded in ful
 
 If Stripe later reports a paid session for an order we had already set to `expired` or `failed`, the payment is still honoured: the order becomes `paid`, and registrations in `pending_payment` or `cancelled` are moved to `confirmed`. Money is never silently dropped.
 
-The audit entry is flagged `anomaly: paid_after_release` so an admin can see that a payment arrived after the hold was released. **This is not framed as an overbooking problem to solve.** TigerLAX does not treat division capacity as a constraint (2026-12-03; [DECISIONS.md](./DECISIONS.md)). The flag is informational.
+The audit entry is flagged `anomaly: paid_after_release` so an admin can see that a payment arrived after the hold was released. **This is not framed as an overbooking problem to solve.** Tiger Lacrosse does not treat division capacity as a constraint (2026-12-03; [DECISIONS.md](./DECISIONS.md)). The flag is informational.
 
 ---
 

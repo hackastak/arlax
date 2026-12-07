@@ -1,6 +1,6 @@
 # Gaps and known pitfalls
 
-Living tracker for known gaps, limitations, and pitfalls in the TigerLAX site. It exists so we can see what is still open and record how each item was resolved. It is not a substitute for [PAYMENTS.md](./PAYMENTS.md) or [DECISIONS.md](./DECISIONS.md); those remain the source for current behaviour and product decisions.
+Living tracker for known gaps, limitations, and pitfalls in the Tiger Lacrosse site. It exists so we can see what is still open and record how each item was resolved. It is not a substitute for [PAYMENTS.md](./PAYMENTS.md) or [DECISIONS.md](./DECISIONS.md); those remain the source for current behaviour and product decisions.
 
 Do not invent items here. Add a row only when we have confirmed the behaviour in the schema or the code (or in a documented limitation). When you close or start an item, update both the summary table and the item section in the same change.
 
@@ -126,7 +126,7 @@ A parent who retries payment after a browser glitch could be charged twice for t
 
 ### What happens today
 
-The comment on the unimplemented `createOrderAndCheckout` in [`src/lib/checkout-contract.ts`](../src/lib/checkout-contract.ts) still says that step 1 should lock the division row (`SELECT ... FOR UPDATE`) and count `SEAT_HOLDING_STATUSES` against `divisions.capacity` before creating registrations. That conflicts with the 2026-12-03 decision in [DECISIONS.md](./DECISIONS.md) that Arlington Lacrosse does not treat capacity as a constraint to enforce. [PAYMENTS.md](./PAYMENTS.md#createorderandcheckout-contract-not-built-yet) already notes the conflict and says the count must not be used to reject a registration when the helper is implemented.
+The comment on the unimplemented `createOrderAndCheckout` in [`src/lib/checkout-contract.ts`](../src/lib/checkout-contract.ts) still says that step 1 should lock the division row (`SELECT ... FOR UPDATE`) and count `SEAT_HOLDING_STATUSES` against `divisions.capacity` before creating registrations. That conflicts with the 2026-12-03 decision in [DECISIONS.md](./DECISIONS.md) that Tiger Lacrosse does not treat capacity as a constraint to enforce. [PAYMENTS.md](./PAYMENTS.md#createorderandcheckout-contract-not-built-yet) already notes the conflict and says the count must not be used to reject a registration when the helper is implemented.
 
 The comment has not been edited in the source file (left unchanged unless we are asked to update it).
 

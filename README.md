@@ -1,6 +1,6 @@
-# arlax: TigerLAX club website
+# arlax: Tiger Lacrosse website
 
-Registration, payments and club administration for **TigerLAX / Arlington Lacrosse**, replacing SportsEngine. Parents create accounts, register one or more players for a season, sign waivers and pay by card; board admins manage seasons, divisions, rosters and refunds.
+Registration, payments and club administration for **Tiger Lacrosse / Tiger Lacrosse**, replacing SportsEngine. Parents create accounts, register one or more players for a season, sign waivers and pay by card; board admins manage seasons, divisions, rosters and refunds.
 
 > Status: scaffold. Schema, email/password auth, Stripe webhook handlers, family and player profiles, a public landing page, and an account dashboard exist; the registration form, waivers, checkout, and confirmation email are TODO. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/PAYMENTS.md](docs/PAYMENTS.md), [docs/DECISIONS.md](docs/DECISIONS.md), and [docs/GAPS.md](docs/GAPS.md).
 
@@ -66,7 +66,7 @@ Resend's free tier has no verified domain until you add one. Until then:
 - Mail to any other address will fail (the error is logged in the server console; sign-up itself still succeeds).
 - The free tier allows 100 emails/day, and verification, reset and resend requests all count.
 - If you cannot receive mail, find the email in the Resend dashboard (Emails tab), or temporarily log the URL in `src/lib/auth.ts` while developing (never commit that).
-- Once you verify a domain in Resend, set `EMAIL_FROM` to an address on it (e.g. `TigerLAX <noreply@yourdomain.org>`).
+- Once you verify a domain in Resend, set `EMAIL_FROM` to an address on it (e.g. `Tiger Lacrosse <noreply@yourdomain.org>`).
 
 ## Documentation
 
@@ -99,7 +99,7 @@ Resend's free tier has no verified domain until you add one. Until then:
 | `STRIPE_SECRET_KEY` | Stripe secret key (test mode until launch) |
 | `STRIPE_WEBHOOK_SECRET` | Webhook signing secret |
 | `RESEND_API_KEY` | Resend API key |
-| `EMAIL_FROM` | Verified sender, e.g. `TigerLAX <noreply@example.com>`; use `onboarding@resend.dev` for local testing |
+| `EMAIL_FROM` | Verified sender, e.g. `Tiger Lacrosse <noreply@example.com>`; use `onboarding@resend.dev` for local testing |
 
 Env vars are read lazily at runtime, so `pnpm build` works without them.
 

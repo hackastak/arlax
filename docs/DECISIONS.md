@@ -14,6 +14,6 @@ Sign-in is Better Auth email and password, with email verification required (min
 
 An order becomes `paid` and its registrations `confirmed` only in the webhook handlers. Checkout creation, the success-page redirect, and the client must never mark a payment complete. See [PAYMENTS.md](./PAYMENTS.md).
 
-## 2026-12-03 — Overbooking is not a concern for TigerLAX
+## 2026-12-03 — Overbooking is not a concern for Tiger Lacrosse
 
-Arlington Lacrosse does not treat division capacity as a constraint to enforce. `divisions.capacity` and the registration seat-hold statuses (`pending_payment` / `confirmed`) stay in the schema, and the webhook still updates those statuses, including the `paid_after_release` audit flag when a payment arrives after an order was expired or failed. That flag is so an admin can see the late payment; it is not an overbooking problem to solve. Capacity checks may go unused for now. See [PAYMENTS.md](./PAYMENTS.md).
+Tiger Lacrosse does not treat division capacity as a constraint to enforce. `divisions.capacity` and the registration seat-hold statuses (`pending_payment` / `confirmed`) stay in the schema, and the webhook still updates those statuses, including the `paid_after_release` audit flag when a payment arrives after an order was expired or failed. That flag is so an admin can see the late payment; it is not an overbooking problem to solve. Capacity checks may go unused for now. See [PAYMENTS.md](./PAYMENTS.md).
