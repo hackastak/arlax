@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { SignUpForm } from "@/components/auth/SignUpForm";
 
-export const metadata: Metadata = { title: "Create your account | TigerLAX" };
+export const metadata: Metadata = { title: "Create your account | Tiger Lacrosse" };
 
 export default function Page() {
   return (

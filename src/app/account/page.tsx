@@ -5,7 +5,7 @@ import { getAccountOverview } from "@/lib/profiles";
 import { hasRole } from "@/lib/roles";
 import { requireUser } from "@/lib/session";
 
-export const metadata: Metadata = { title: "Your account | TigerLAX" };
+export const metadata: Metadata = { title: "Your account | Tiger Lacrosse" };
 
 const card = "flex flex-col gap-3 rounded-lg border border-zinc-200 bg-white p-5";
 const linkClass = "font-medium underline underline-offset-2 focus:outline-2 focus:outline-offset-2 focus:outline-blue-700";

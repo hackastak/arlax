@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { requireRole } from "@/lib/session";
 
-export const metadata: Metadata = { title: "Admin | TigerLAX" };
+export const metadata: Metadata = { title: "Admin | Tiger Lacrosse" };
 
 export default async function AdminPage() {
   const user = await requireRole("board_admin", "/admin");

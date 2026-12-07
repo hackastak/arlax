@@ -11,8 +11,8 @@ export function SiteHeader() {
           href="/"
           className="flex flex-col rounded focus:outline-2 focus:outline-offset-2 focus:outline-amber-300"
         >
-          <span className="text-lg font-bold leading-tight tracking-tight">{club.shortName}</span>
-          <span className="text-xs font-medium text-white/80">{club.fullName}</span>
+          <span className="text-lg font-bold leading-tight tracking-tight">{club.name}</span>
+          <span className="text-xs font-medium text-white/80">{club.city}</span>
         </Link>
         <nav aria-label="Site" className="flex flex-wrap items-center gap-x-1 gap-y-1 text-sm">
           {publicNav.map((item) => (

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ForgotPasswordForm } from "@/components/auth/ForgotPasswordForm";
 
-export const metadata: Metadata = { title: "Reset your password | TigerLAX" };
+export const metadata: Metadata = { title: "Reset your password | Tiger Lacrosse" };
 
 export default function Page() {
   return (

@@ -8,7 +8,7 @@ import { orNotFound } from "@/lib/profiles/page-helpers";
 import { requireUser } from "@/lib/session";
 import { createPlayerAction } from "../../actions";
 
-export const metadata: Metadata = { title: "Add a player | TigerLAX" };
+export const metadata: Metadata = { title: "Add a player | Tiger Lacrosse" };
 
 export default async function NewPlayerPage() {
   const user = await requireUser("/account/players/new");

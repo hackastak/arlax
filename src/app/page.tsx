@@ -5,8 +5,8 @@ import { HeroCta, HeroCtaFallback } from "@/components/site/HeroCta";
 import { club } from "@/content/club";
 
 export const metadata: Metadata = {
-  title: `${club.shortName} | ${club.fullName}`,
-  description: `${club.shortName} / ${club.fullName} is a youth lacrosse club in ${club.city}. Create an account to manage your family and players.`,
+  title: club.name,
+  description: `${club.name} is a youth lacrosse club in ${club.city}. Create an account to manage your family and players.`,
 };
 
 export default function HomePage() {
@@ -14,8 +14,8 @@ export default function HomePage() {
     <main className="flex-1">
       <section className="bg-navy text-white">
         <div className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-16 sm:px-6 sm:py-24">
-          <p className="text-sm font-semibold uppercase tracking-wider text-amber-300">{club.fullName}</p>
-          <h1 className="max-w-xl text-4xl font-bold tracking-tight sm:text-5xl">{club.shortName}</h1>
+          <p className="text-sm font-semibold uppercase tracking-wider text-amber-300">{club.city}</p>
+          <h1 className="max-w-xl text-4xl font-bold tracking-tight sm:text-5xl">{club.name}</h1>
           <p className="max-w-xl text-lg text-white/85">{club.tagline}.</p>
           <p className="max-w-xl text-base text-white/80">
             This is the new home for family accounts and registration. Season registration is not open on this site
@@ -62,8 +62,8 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-16 sm:px-6">
           <h2 className="text-2xl font-bold">About the club</h2>
           <p className="max-w-2xl text-zinc-700">
-            {club.shortName}, also known as {club.fullName} and {club.alsoKnownAs}, is a youth lacrosse club in{" "}
-            {club.city}. This site will be where families manage player information and register for the season.
+            {club.name} is a youth lacrosse club based in {club.city}. {club.aboutAthletes} This site will be
+            where families manage player information and register for the season.
           </p>
           <p className="max-w-2xl text-sm text-zinc-600">
             A fuller about page — mission, history, board, coaches, and how to join — will be added once that copy is

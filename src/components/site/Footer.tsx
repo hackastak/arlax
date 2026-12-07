@@ -6,12 +6,8 @@ export function SiteFooter() {
     <footer id="contact" className="mt-auto scroll-mt-8 border-t border-zinc-300 bg-navy text-white">
       <div className="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:grid-cols-3 sm:px-6">
         <div className="flex flex-col gap-2">
-          <p className="font-bold">{club.shortName}</p>
-          <p className="text-sm text-white/80">
-            {club.fullName}
-            <br />
-            Also known as {club.alsoKnownAs}
-          </p>
+          <p className="font-bold">{club.name}</p>
+          <p className="text-sm text-white/80">{club.city}</p>
         </div>
         <div className="flex flex-col gap-2 text-sm">
           <h2 className="font-semibold">Contact</h2>
@@ -68,7 +64,7 @@ export function SiteFooter() {
         </div>
       </div>
       <p className="border-t border-white/15 px-4 py-4 text-center text-xs text-white/60 sm:px-6">
-        © {club.shortName} / {club.fullName}
+        © {club.name}
       </p>
     </footer>
   );

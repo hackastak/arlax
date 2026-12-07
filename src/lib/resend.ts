@@ -9,7 +9,7 @@ export function getResend(): Resend {
   return _resend;
 }
 
-/** Verified sender address, e.g. "TigerLAX <noreply@example.com>". */
+/** Verified sender address, e.g. "Tiger Lacrosse <noreply@example.com>". */
 export function getEmailFrom(): string {
   return requireEnv("EMAIL_FROM");
 }

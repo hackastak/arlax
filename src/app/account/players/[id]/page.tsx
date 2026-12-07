@@ -8,7 +8,7 @@ import { orNotFound } from "@/lib/profiles/page-helpers";
 import { requireUser } from "@/lib/session";
 import { deletePlayerAction, updatePlayerAction } from "../../actions";
 
-export const metadata: Metadata = { title: "Edit player | TigerLAX" };
+export const metadata: Metadata = { title: "Edit player | Tiger Lacrosse" };
 
 export default async function EditPlayerPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

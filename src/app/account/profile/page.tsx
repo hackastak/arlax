@@ -7,7 +7,7 @@ import { orNotFound } from "@/lib/profiles/page-helpers";
 import { requireUser } from "@/lib/session";
 import { saveProfileAction } from "../actions";
 
-export const metadata: Metadata = { title: "Your profile | TigerLAX" };
+export const metadata: Metadata = { title: "Your profile | Tiger Lacrosse" };
 
 export default async function ProfilePage() {
   const user = await requireUser("/account/profile");

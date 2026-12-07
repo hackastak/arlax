@@ -7,7 +7,7 @@ import { orNotFound } from "@/lib/profiles/page-helpers";
 import { requireUser } from "@/lib/session";
 import { saveHealthAction } from "../../../actions";
 
-export const metadata: Metadata = { title: "Health information | TigerLAX" };
+export const metadata: Metadata = { title: "Health information | Tiger Lacrosse" };
 
 export default async function HealthPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

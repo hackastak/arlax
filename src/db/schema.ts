@@ -1,5 +1,5 @@
 /**
- * TigerLAX v1 data model (Drizzle / Postgres).
+ * Tiger Lacrosse v1 data model (Drizzle / Postgres).
  *
  * Conventions
  *  - Primary keys are uuid (except Better Auth tables, which use text ids).

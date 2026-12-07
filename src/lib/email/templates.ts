@@ -22,20 +22,20 @@ function layout(heading: string, intro: string, url: string, cta: string, outro:
 }
 
 export function verifyEmailContent(params: { name: string; url: string }): EmailContent {
-  const intro = `Hi ${params.name}, confirm your email address to finish creating your TigerLAX account.`;
+  const intro = `Hi ${params.name}, confirm your email address to finish creating your Tiger Lacrosse account.`;
   const outro = "If you didn't create this account, you can ignore this email.";
   return {
-    subject: "Confirm your TigerLAX email",
+    subject: "Confirm your Tiger Lacrosse email",
     text: `${intro}\n\n${params.url}\n\n${outro}`,
     html: layout("Confirm your email", intro, params.url, "Confirm email", outro),
   };
 }
 
 export function resetPasswordContent(params: { name: string; url: string }): EmailContent {
-  const intro = `Hi ${params.name}, we received a request to reset your TigerLAX password. This link expires in 1 hour.`;
+  const intro = `Hi ${params.name}, we received a request to reset your Tiger Lacrosse password. This link expires in 1 hour.`;
   const outro = "If you didn't ask for this, you can ignore this email; your password won't change.";
   return {
-    subject: "Reset your TigerLAX password",
+    subject: "Reset your Tiger Lacrosse password",
     text: `${intro}\n\n${params.url}\n\n${outro}`,
     html: layout("Reset your password", intro, params.url, "Reset password", outro),
   };

@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${club.shortName} | ${club.fullName}`,
-  description: `${club.shortName} club registration and administration`,
+  title: club.name,
+  description: `${club.name} club registration and administration`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

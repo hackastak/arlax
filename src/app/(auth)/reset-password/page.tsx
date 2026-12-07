@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ResetPasswordForm } from "@/components/auth/ResetPasswordForm";
 
-export const metadata: Metadata = { title: "Choose a new password | TigerLAX" };
+export const metadata: Metadata = { title: "Choose a new password | Tiger Lacrosse" };
 
 export default function Page() {
   return (

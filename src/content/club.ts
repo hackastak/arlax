@@ -1,19 +1,25 @@
 /**
  * Public club copy for the landing page and site chrome.
  *
- * Only include facts confirmed in the Website Build Plan or the
- * SportsEngine feature checklist. Anything not confirmed is left null
- * or worded as a placeholder so we don't invent dates, prices, addresses,
- * or contact details.
+ * Official name (confirmed): Tiger Lacrosse. The club is based in Arlington, TN.
+ * "TigerLAX" and "Arlington Lacrosse" were informal or incorrect names and
+ * must not appear in user-facing copy.
+ *
+ * Anything not confirmed is left null or worded as a placeholder so we don't
+ * invent dates, prices, addresses, or contact details.
  */
 export const club = {
-  shortName: "TigerLAX",
-  fullName: "Arlington Lacrosse",
-  /** Alternate name used in the build plan. */
-  alsoKnownAs: "Tiger Lacrosse Club",
+  name: "Tiger Lacrosse",
+  /** City and state the club is based in. */
+  city: "Arlington, TN",
   /** Short, factual line — not an official slogan. */
-  tagline: "Youth lacrosse in Arlington",
-  city: "Arlington",
+  tagline: "Youth lacrosse in Arlington, TN",
+  /**
+   * Confirmed About claim. Use this wording; do not embellish.
+   * Most athletes attend Arlington Elementary and Arlington Middle School.
+   */
+  aboutAthletes:
+    "Most of our athletes attend Arlington Elementary and Arlington Middle School.",
 
   /** Merchandise stays with this vendor in v1; the site only links out. */
   merchVendor: "Elevation Sports",
@@ -24,7 +30,7 @@ export const club = {
   messaging: "Band",
 
   /**
-   * TODO: official club contact. Leave null until Hunter provides them.
+   * TODO: official club contact. Leave null until provided.
    * Do not invent an email, phone, or address.
    */
   email: null as string | null,
