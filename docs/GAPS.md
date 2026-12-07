@@ -30,6 +30,8 @@ Every item has an opened date. While it is Open or In progress, the last line is
 | [GAP-007](#gap-007-no-invite-flow-for-a-second-guardian) | No invite flow for a second guardian | Profiles | Open | 2026-12-04 | — |
 | [GAP-008](#gap-008-no-admin-ui-or-editing-for-households-and-players) | No admin UI or editing for households and players | Profiles / admin | Open | 2026-12-04 | — |
 | [GAP-009](#gap-009-no-soft-delete-or-unlink-for-players) | No soft-delete or unlink for players | Profiles | Open | 2026-12-04 | — |
+| [GAP-010](#gap-010-no-way-to-model-a-clinic-or-tryout) | No way to model a clinic or tryout | Schema / registrations | Resolved | 2026-12-06 | 2026-12-06 |
+| [GAP-011](#gap-011-no-medical-snapshot-on-a-registration) | No medical snapshot on a registration | Schema / registrations | Open | 2026-12-06 | — |
 
 The question that prompted GAP-001–003 (2026-12-04): what happens if a parent pays, their browser glitches, and they try to submit another payment for the same kid and season? Today there is no checkout to retry. When checkout is built, the unique index will block a second *registration row*, but nothing will resume the open session or explain the first one, and `order_items` will not by itself stop two paid Checkout Sessions from attaching to the same registration. Details are in the items below.
 
@@ -249,6 +251,56 @@ A player with history, or one shared by two guardians, cannot be removed or hidd
 Add an archive flag (new migration) and a "remove me from this player" action that deletes only the actor's `guardian_players` row.
 
 **Next step:** Decide whether archiving is wanted once registrations exist.
+
+---
+
+## GAP-010 — No way to model a clinic or tryout
+
+**Area:** Schema / registrations
+**Status:** Resolved
+**Opened:** 2026-12-06
+**Resolved:** 2026-12-06
+
+### What happened
+
+`registrations` in [`src/db/schema.ts`](../src/db/schema.ts) requires a non-null `season_id` and `division_id`, and `registrations_player_season_active_uq` allows one active registration per player per season. There is no event, clinic, or tryout table. The build plan's August 2027 soft launch is one clinic or tryout that reuses the same registration, waiver, and checkout path as season registration.
+
+### Why it matters
+
+A clinic can only be represented as a season or a division today. If a clinic is a division inside the real season, the partial unique index blocks the same player from also registering for that season. If a clinic is its own season, that works but is a convention nobody has agreed on, and rosters, treasurer reports, and the Parks & Rec export would have to know to exclude it. Checkout (GAP-001) writes `registrations` rows, so the shape should be settled before checkout is built.
+
+### Proposed resolution
+
+Choose one, and record it in [DECISIONS.md](./DECISIONS.md):
+
+- **Clinic as its own season** (for example a `seasons.kind` of `season | clinic | tryout`). No change to registrations or the unique index; reports filter by kind.
+- **Separate `events` table**, with `registrations` pointing at either a division or an event. More flexible, but every registration, checkout, and report query has to handle both.
+
+Either change goes in a new Drizzle migration; do not edit existing migrations.
+
+**Resolution:** A clinic or tryout is its own season. Added `seasons.kind` (`season | clinic | tryout`, default `season`) in migration `0003_season_kind`; registrations and the unique index are unchanged. See [DECISIONS.md](./DECISIONS.md). Resolved 2026-12-06.
+
+---
+
+## GAP-011 — No medical snapshot on a registration
+
+**Area:** Schema / registrations
+**Status:** Open
+**Opened:** 2026-12-06
+
+### What happens today
+
+Medical and emergency details live only in `player_health_info`, which holds the player's current values. Registrations store nothing about what the parent submitted at the time. The build plan's data model says medical info should be snapshotted onto the registration at submit time, so later edits do not rewrite what was attested.
+
+### Why it matters
+
+If a parent edits allergies or the emergency contact mid-season, there is no record of what the club had on file when the player was registered and the waiver was signed. Waiver signatures already store the exact text signed (`rendered_snapshot`); medical info has no equivalent.
+
+### Proposed resolution
+
+Add a snapshot of the health fields to each registration at submit time, kept as sensitive as `player_health_info`: excluded from lists, logs, `admin_audit_log` payloads, exports, and Stripe metadata. A separate `registration_health_snapshots` table, keyed by `registration_id`, keeps that isolation easier than a JSON column on `registrations`. Add it in a new Drizzle migration.
+
+**Next step:** Decide whether the snapshot is required for v1, and build it with the registration form if so.
 
 ---
 

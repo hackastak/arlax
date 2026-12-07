@@ -17,3 +17,7 @@ An order becomes `paid` and its registrations `confirmed` only in the webhook ha
 ## 2026-12-03 — Overbooking is not a concern for Tiger Lacrosse
 
 Tiger Lacrosse does not treat division capacity as a constraint to enforce. `divisions.capacity` and the registration seat-hold statuses (`pending_payment` / `confirmed`) stay in the schema, and the webhook still updates those statuses, including the `paid_after_release` audit flag when a payment arrives after an order was expired or failed. That flag is so an admin can see the late payment; it is not an overbooking problem to solve. Capacity checks may go unused for now. See [PAYMENTS.md](./PAYMENTS.md).
+
+## 2026-12-06 — A clinic or tryout is its own season
+
+A typical year is a spring season, a fall/off-season, and a couple of summer clinics. Each is a row in `seasons`, with `seasons.kind` set to `season` (spring and fall/off-season), `clinic`, or `tryout`. A separate `events` table was considered and not chosen: it would make every registration, checkout, and report query handle two shapes. Because the one-active-registration rule is per season, a player can be registered for spring and a summer clinic at the same time. Rosters, treasurer reports, and the Parks & Rec export filter on `kind`. Resolves [GAP-010](./GAPS.md#gap-010-no-way-to-model-a-clinic-or-tryout).

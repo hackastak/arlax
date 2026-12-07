@@ -1,6 +1,6 @@
 # arlax: Tiger Lacrosse website
 
-Registration, payments and club administration for **Tiger Lacrosse / Tiger Lacrosse**, replacing SportsEngine. Parents create accounts, register one or more players for a season, sign waivers and pay by card; board admins manage seasons, divisions, rosters and refunds.
+Registration, payments and club administration for **Tiger Lacrosse** (Arlington, TN), replacing SportsEngine. Parents create accounts, register one or more players for a season, sign waivers and pay by card; board admins manage seasons, divisions, rosters and refunds.
 
 > Status: scaffold. Schema, email/password auth, Stripe webhook handlers, family and player profiles, a public landing page, and an account dashboard exist; the registration form, waivers, checkout, and confirmation email are TODO. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/PAYMENTS.md](docs/PAYMENTS.md), [docs/DECISIONS.md](docs/DECISIONS.md), and [docs/GAPS.md](docs/GAPS.md).
 

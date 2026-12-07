@@ -60,6 +60,9 @@ export const divisionGender = pgEnum("division_gender", [
   "girls",
   "coed",
 ]);
+// Clinics and tryouts are their own season (DECISIONS.md, 2026-12-06). Spring
+// and fall/off-season are both "season".
+export const seasonKind = pgEnum("season_kind", ["season", "clinic", "tryout"]);
 export const registrationStatus = pgEnum("registration_status", [
   "pending_payment", // seat held while a Checkout Session is open
   "confirmed", // order paid (set from webhook only)
@@ -238,6 +241,8 @@ export const seasons = pgTable("seasons", {
   id: id(),
   name: text("name").notNull(), // "Spring 2027"
   slug: text("slug").notNull().unique(),
+  // Reports, rosters and the Parks & Rec export filter on this.
+  kind: seasonKind("kind").notNull().default("season"),
   startsOn: date("starts_on", { mode: "string" }),
   endsOn: date("ends_on", { mode: "string" }),
   registrationOpensAt: timestamp("registration_opens_at", {
