@@ -20,8 +20,19 @@ Registration, payments and club administration for **Tiger Lacrosse** (Arlington
 3. `cp .env.example .env.local` and fill in values (see below). Never commit `.env.local`.
 4. Create a Neon project (use a dev branch) and put its connection string in `DATABASE_URL`.
 5. `pnpm db:migrate` to apply `drizzle/` migrations.
-6. `pnpm dev` and open http://localhost:3000.
-7. Stripe webhooks locally: `stripe listen --forward-to localhost:3000/api/stripe/webhook`, then copy the printed `whsec_...` into `STRIPE_WEBHOOK_SECRET`. Full webhook and refund behaviour is in [docs/PAYMENTS.md](docs/PAYMENTS.md).
+6. Optional: `pnpm db:seed` to load synthetic test data (see [Seed data](#seed-data)).
+7. `pnpm dev` and open http://localhost:3000.
+8. Stripe webhooks locally: `stripe listen --forward-to localhost:3000/api/stripe/webhook`, then copy the printed `whsec_...` into `STRIPE_WEBHOOK_SECRET`. Full webhook and refund behaviour is in [docs/PAYMENTS.md](docs/PAYMENTS.md).
+
+### Seed data
+
+`pnpm db:seed` loads synthetic data into the database in `DATABASE_URL`, so you can test registration without an admin screen:
+
+- **Spring 2027 (seed)** (`kind = season`) with the club's two teams, **Boys 3rd–5th grade** and **Boys 6th–8th grade**, and **Fall Clinic 2027 (seed)** (`kind = clinic`, Sep 13–17, 2027) with one **Boys 3rd–8th grade** division. Divisions use graduation-year ranges for the school year the event falls in: 2026–27 for spring, 2027–28 for the September clinic, so the seeded 8th grader has aged out of the clinic. Both have registration open. The season fee is $250 per player (the club's fee); the clinic fee is a placeholder.
+- A published **placeholder liability waiver** (not the club's waiver).
+- Three fake families at `@example.test` addresses (two families with brothers on different teams, one with a single player; the seeded boys cover 3rd through 8th grade, including both edges), with complete profiles and obviously fake health info. Parents are email-verified, so they can sign in straight away.
+
+The parents' password is `SEED_PASSWORD` from `.env.local`; if that is unset, the script generates one and prints it once. The script is idempotent (existing seasons, divisions, waivers and parents are left alone), creates no registrations or orders, and refuses to run when `NODE_ENV` or `VERCEL_ENV` is `production`. Fixtures live in `src/lib/seed/seed-data.ts`; never put real family data there.
 
 ## Authentication (Better Auth, email + password)
 
@@ -87,6 +98,7 @@ Resend's free tier has no verified domain until you add one. Until then:
 | `pnpm db:generate` | Generate SQL migration from `src/db/schema.ts` (no DB needed) |
 | `pnpm db:migrate` | Apply migrations to `DATABASE_URL` |
 | `pnpm db:studio` | Drizzle Studio |
+| `pnpm db:seed` | Load synthetic seasons, a clinic, a placeholder waiver and fake families (dev/preview only) |
 | `pnpm admin:grant <email>` | Grant the `board_admin` role (writes an audit log entry) |
 
 ## Environment variables
@@ -100,6 +112,7 @@ Resend's free tier has no verified domain until you add one. Until then:
 | `STRIPE_WEBHOOK_SECRET` | Webhook signing secret |
 | `RESEND_API_KEY` | Resend API key |
 | `EMAIL_FROM` | Verified sender, e.g. `Tiger Lacrosse <noreply@example.com>`; use `onboarding@resend.dev` for local testing |
+| `SEED_PASSWORD` | Optional, dev/preview only: password for the fake parents `pnpm db:seed` creates (10+ characters) |
 
 Env vars are read lazily at runtime, so `pnpm build` works without them.
 

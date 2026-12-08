@@ -21,3 +21,7 @@ Tiger Lacrosse does not treat division capacity as a constraint to enforce. `div
 ## 2026-12-06 — A clinic or tryout is its own season
 
 A typical year is a spring season, a fall/off-season, and a couple of summer clinics. Each is a row in `seasons`, with `seasons.kind` set to `season` (spring and fall/off-season), `clinic`, or `tryout`. A separate `events` table was considered and not chosen: it would make every registration, checkout, and report query handle two shapes. Because the one-active-registration rule is per season, a player can be registered for spring and a summer clinic at the same time. Rosters, treasurer reports, and the Parks & Rec export filter on `kind`. Resolves [GAP-010](./GAPS.md#gap-010-no-way-to-model-a-clinic-or-tryout).
+
+## 2026-12-08 — Divisions are by school grade (graduation year); boys only
+
+Tiger Lacrosse has two youth boys teams: 3rd–5th grade and 6th–8th grade. There is no girls team any more. Because teams follow school grade, divisions use `divisions.min_grad_year` / `max_grad_year`, not the birth-year columns, and the registration form must collect `players.grad_year` (or the current grade, converted to a graduation year). For the 2026–27 school year, 3rd grade is class of 2036, 5th is 2034, 6th is 2033 and 8th is 2031; the ranges shift by one each school year. The `girls` and `coed` gender values stay in the schema but are unused.
