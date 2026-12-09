@@ -4,7 +4,6 @@ import { useActionState } from "react";
 import { type FormState, initialFormState } from "@/lib/profiles/form-state";
 import {
   PLAYER_GENDERS,
-  PLAYER_GENDER_LABELS,
   RELATIONSHIPS,
   RELATIONSHIP_LABELS,
   todayIso,
@@ -46,15 +45,8 @@ export function PlayerForm(props: {
       <Field id="lastName" label="Last name" required defaultValue={v("lastName")} error={e.lastName} />
       <Field id="preferredName" label="Preferred name" hint="Optional. What the player likes to be called." defaultValue={v("preferredName")} error={e.preferredName} />
       <Field id="birthDate" label="Birth date" type="date" required max={todayIso()} defaultValue={v("birthDate")} error={e.birthDate} />
-      <SelectField
-        id="gender"
-        label="Division"
-        required
-        hint="Used to place the player in a boys or girls division."
-        options={PLAYER_GENDERS.map((g) => ({ value: g, label: PLAYER_GENDER_LABELS[g] }))}
-        defaultValue={v("gender")}
-        error={e.gender}
-      />
+      {/* Boys teams only, so there is nothing to choose; restore a select if a girls team returns. */}
+      <input type="hidden" name="gender" value={PLAYER_GENDERS[0]} />
       <Field id="gradYear" label="High school graduation year" type="number" hint="Optional." defaultValue={v("gradYear")} error={e.gradYear} />
       <SelectField
         id="relationship"

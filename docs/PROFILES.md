@@ -41,7 +41,7 @@ Enforced in the data layer, from the signed-in user (never from form fields or U
 - Multi-table writes run in one transaction: saving the profile (users row, Better Auth display name, household, primary membership) and creating a player (player row + guardian link). The `users` row is locked `FOR UPDATE` first, so two quick submits can't create two households or two copies of a player.
 - A player is a duplicate if the same actor already has a player with the same first name, last name (case-insensitive) and birth date. This is an application check; the schema has no unique constraint for it.
 - Birth year is derived by the database (generated column). Birth date must be a real date, not in the future, and 1990 or later.
-- Gender uses the schema's enum but offers only boys/girls (`coed` is a division value, not a player attribute).
+- Players are boys only: the club has no girls team (see [DECISIONS.md](./DECISIONS.md), 2026-12-08). The form has no gender field; it submits `boys`, and validation rejects anything else. `girls` and `coed` stay in the schema enum; to bring girls back, add `girls` to `PLAYER_GENDERS` in `src/lib/profiles/validation.ts` and restore a select in `PlayerForm`.
 
 ## Health information
 

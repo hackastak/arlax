@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   guardianProfileSchema,
   healthInfoSchema,
+  PLAYER_GENDERS,
   playerSchema,
   readForm,
   toFieldErrors,
@@ -62,6 +63,9 @@ describe("player validation", () => {
 
   it("rejects an unknown gender/relationship and a bad grad year", () => {
     expect(playerSchema.safeParse({ ...player, gender: "coed" }).success).toBe(false);
+    // No girls team (DECISIONS.md, 2026-12-08): players are boys only.
+    expect(playerSchema.safeParse({ ...player, gender: "girls" }).success).toBe(false);
+    expect(PLAYER_GENDERS).toEqual(["boys"]);
     expect(playerSchema.safeParse({ ...player, relationship: "uncle" }).success).toBe(false);
     expect(playerSchema.safeParse({ ...player, gradYear: "27" }).success).toBe(false);
     const ok = playerSchema.safeParse({ ...player, gradYear: "2031" });

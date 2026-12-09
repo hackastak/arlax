@@ -171,8 +171,8 @@ export const players = pgTable(
     birthYear: integer("birth_year").generatedAlwaysAs(
       sql`EXTRACT(YEAR FROM birth_date)::int`,
     ),
-    // Some leagues divide by graduation year; keep it optional until the
-    // age-division rule is confirmed (birth year vs grad year).
+    // Divisions are by school grade, matched on grad year (DECISIONS.md,
+    // 2026-12-08). Nullable because profiles don't require it; registration must.
     gradYear: integer("grad_year"),
     gender: divisionGender("gender"),
     createdAt: createdAt(),
@@ -263,10 +263,10 @@ export const divisions = pgTable(
     seasonId: uuid("season_id")
       .notNull()
       .references(() => seasons.id, { onDelete: "cascade" }),
-    name: text("name").notNull(), // "U11 Boys"
+    name: text("name").notNull(), // "Boys 3rd–5th grade"
     gender: divisionGender("gender").notNull(),
-    // Age rule is TBD with the board (birth year vs grad year). Store both
-    // ranges as nullable so either rule can be configured per division.
+    // Divisions are by school grade: use the grad-year range (DECISIONS.md,
+    // 2026-12-08). The birth-year range is unused but kept.
     minBirthYear: integer("min_birth_year"),
     maxBirthYear: integer("max_birth_year"),
     minGradYear: integer("min_grad_year"),

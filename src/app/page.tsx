@@ -40,7 +40,7 @@ export default function HomePage() {
             <li className="flex flex-col gap-2 rounded-lg border border-zinc-200 bg-cream p-5">
               <h3 className="text-lg font-semibold">Season play</h3>
               <p className="text-sm text-zinc-700">
-                Boys and girls youth lacrosse for the upcoming season. Age groups, divisions, dates, and fees will be
+                Boys youth lacrosse for 3rd through 8th graders. Teams, divisions, dates, and fees will be
                 posted here when they are announced.
               </p>
             </li>

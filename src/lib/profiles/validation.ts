@@ -12,12 +12,12 @@ export const RELATIONSHIP_LABELS: Record<(typeof RELATIONSHIPS)[number], string>
   other: "Other",
 };
 
-/** Divisions are boys/girls; the schema's `coed` is for divisions, not players. */
-export const PLAYER_GENDERS = divisionGender.enumValues.filter(
-  (g): g is "boys" | "girls" => g !== "coed",
-);
-export const PLAYER_GENDER_LABELS = { boys: "Boy", girls: "Girl" } as const;
-
+/**
+ * The club fields boys teams only (DECISIONS.md, 2026-12-08), so players are
+ * boys. `girls` and `coed` stay in the schema enum; add `girls` back here if a
+ * girls team returns.
+ */
+export const PLAYER_GENDERS = ["boys"] as const satisfies readonly (typeof divisionGender.enumValues)[number][];
 export const MIN_BIRTH_YEAR = 1990;
 
 /** Reads only the listed keys from FormData (no mass assignment); missing -> "". */
@@ -124,7 +124,7 @@ export const playerSchema = z.object({
     .refine(isRealIsoDate, "Enter a valid birth date.")
     .refine((v) => v <= todayIso(), "Birth date can't be in the future.")
     .refine((v) => v >= `${MIN_BIRTH_YEAR}-01-01`, `Birth date must be ${MIN_BIRTH_YEAR} or later.`),
-  gender: z.enum(PLAYER_GENDERS, { error: "Choose boy or girl." }),
+  gender: z.enum(PLAYER_GENDERS, { error: "Tiger Lacrosse currently has boys teams only." }),
   gradYear: z
     .string()
     .trim()
