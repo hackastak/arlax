@@ -25,3 +25,11 @@ A typical year is a spring season, a fall/off-season, and a couple of summer cli
 ## 2026-12-08 — Divisions are by school grade (graduation year); boys only
 
 Tiger Lacrosse has two youth boys teams: 3rd–5th grade and 6th–8th grade. There is no girls team any more. Because teams follow school grade, divisions use `divisions.min_grad_year` / `max_grad_year`, not the birth-year columns, and the registration form must collect `players.grad_year` (or the current grade, converted to a graduation year). For the 2026–27 school year, 3rd grade is class of 2036, 5th is 2034, 6th is 2033 and 8th is 2031; the ranges shift by one each school year. The `girls` and `coed` gender values stay in the schema but are unused.
+
+## 2026-12-08 — A first-party merch shop comes right after core functionality
+
+This replaces the 2026-11-25 call to keep Elevation Sports for merch indefinitely. Tiger Lacrosse will build its own merch shop into the site, and it is the next feature once core functionality (registration, checkout, payments, profiles and admin) is complete. Until the shop ships, merch stays on Elevation Sports and the site may link out to it. Shopify was considered earlier and is not used. The shop is not designed yet: products, inventory, fulfillment, and how it shares Stripe checkout and `orders` with registration are open.
+
+## 2026-12-22 — Fall 2027 is the first full season on the new site
+
+Fall registration usually opens in late July or early August, so the site must be ready by **Fri Jul 16, 2027**. The soft launch (one real paid clinic or tryout) moves from August to June 2027, and the production stack must be ready by Fri May 28. Real SportsEngine data goes only into the production database, once backups are running; previews stay on synthetic data. SportsEngine stays available as the fallback until the cutover, still due by 15 Oct 2027. Dates are tracked in the GitHub milestones.
